@@ -1,0 +1,30 @@
+from app.validations.base import TableDefinition, chk, col
+
+TABLE = TableDefinition(
+    name="calypso_vtb_securities_positions",
+    title="Позиции по ценным бумагам и производным инструментам",
+    process="RR",
+    priority="P0",
+    file_glob="calypso_vtb_securities_positions_*.xlsx",
+    business_date_column="value_date",
+    business_date_mode="exact",
+    key_columns=("position_id", "value_date"),
+    columns=(
+        col("position_id", "string", True),
+        col("value_date", "date", True, (chk("date_equals_bd"),)),
+        col("book", "string", True),
+        col("product_type", "string", True),
+        col("oper_date", "date", True, (chk("date_lte_today"),)),
+        col("processed_ts", "datetime", True, (chk("date_lte_today"),)),
+        col("current_notional", "number", True, (chk("min", value=0),)),
+        col("position_quantity", "number", True),
+        col("product_code_isin", "isin", False),
+        col("trade_currency", "currency", False),
+        col("trade_price", "number", False, (chk("min", value=0),)),
+        col("maturity_date", "date", False),
+        col("pricer_price_bid_vd", "number", False, (chk("min", value=0),)),
+        col("pricer_price_ask_vd", "number", False, (chk("min", value=0),)),
+        col("counterparty_short_name", "string", False),
+        col("issuer_attr_inn", "string", False),
+    ),
+)

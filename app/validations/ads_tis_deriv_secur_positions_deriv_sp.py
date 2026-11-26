@@ -1,0 +1,33 @@
+from app.validations.base import TableDefinition, chk, col
+
+TABLE = TableDefinition(
+    name="ads_tis_deriv_secur_positions_deriv_sp",
+    title="Позиции по производным финансовым инструментам",
+    process="KRS",
+    priority="P0",
+    file_glob="ads_tis_deriv_secur_positions_deriv_sp*.xlsx",
+    business_date_column="rep_date",
+    business_date_mode="exact",
+    key_columns=("deal_id_kondor", "ticket", "rec_num"),
+    columns=(
+        col("rep_date", "date", True, (chk("date_equals_bd"),)),
+        col("deal_id_kondor", "string", False, (chk("required_if_empty", other="ticket"),)),
+        col("ticket", "string", False, (chk("required_if_empty", other="deal_id_kondor"),)),
+        col("rec_num", "string", True),
+        col("contragentcode", "string", True),
+        col("marketvalue", "number", True),
+        col("odsdeleted_flg", "flag", True, (chk("equals", value=0),)),
+        col("odsis_active_flg", "flag", True, (chk("equals", value=1),)),
+        col("dealdate", "date", False, (chk("date_lte_bd"),)),
+        col("bookdate", "date", False, (chk("date_lte_bd"),)),
+        col("maturitydate", "date", False, (chk("date_gte_bd"),)),
+        col("value_krs_delta_rub", "number", False),
+        col("value_krs_delta_pct", "number", False),
+        col("coefficient_gamma", "number", False),
+        col("coefficient_vega", "number", False),
+        col("odsprocessed_dt", "datetime", False, (chk("date_lte_today"),)),
+        col("hdp_processed_dttm", "datetime", False, (chk("date_lte_today"),)),
+        col("deal_id_calypso", "string", False),
+        col("isin", "isin", False),
+    ),
+)

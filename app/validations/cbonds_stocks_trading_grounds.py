@@ -1,0 +1,31 @@
+from app.validations.base import TableDefinition, chk, col
+
+TABLE = TableDefinition(
+    name="cbonds_stocks_trading_grounds",
+    title="Справочник торговых площадок CBONDS",
+    process="KRS",
+    priority="P1",
+    file_glob="cbonds_trading_grounds_*.xlsx",
+    business_date_column="operdate",
+    business_date_mode="latest_le",
+    key_columns=("id", "operdate"),
+    columns=(
+        col("id", "string", True),
+        col("name_rus", "string", True),
+        col("full_name_rus", "string", False),
+        col("name_eng", "string", False),
+        col("full_name_eng", "string", False),
+        col("acronym", "string", False),
+        col("mic", "string", False),
+        col("operating_mic", "string", False),
+        col("trading_grounds_kinds_id", "string", False),
+        col("trading_sessions_kinds_id", "string", False),
+        col("country", "string", False),
+        col("country_name_rus", "string", False),
+        col("currency", "currency", False),
+        col("region", "string", False),
+        col("subregion", "string", False),
+        col("row_hash", "string", False),
+        col("operdate", "date", True, (chk("date_lte_bd"),)),
+    ),
+)
