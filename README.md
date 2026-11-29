@@ -20,7 +20,7 @@
 - Pydantic 2, pydantic-settings
 - openpyxl
 
-## Запуск
+## Запуск 
 
 ```powershell
 cd Backend
@@ -29,7 +29,11 @@ py -m venv .venv
 Copy-Item .env.example .env
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
-
+```
+cd Frontend
+npm install (если не был установлен до этого)
+npm run dev
+```
 - Swagger: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
 - Проверка живости: http://127.0.0.1:8000/health
