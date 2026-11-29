@@ -5,13 +5,14 @@ import time
 import uuid
 from datetime import date, datetime, timezone
 
+from app.services import catalog_service
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.run import Run
 from app.schemas.common import CheckResult
 from app.schemas.run import RunCreate, RunListItem, RunResponse, TableResult
-from app.services import catalog_service, validation_service
+from app.services import validation_service
 from app.validations.registry import TABLES, get_table
 
 

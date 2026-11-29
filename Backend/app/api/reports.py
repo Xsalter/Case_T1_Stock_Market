@@ -1,9 +1,10 @@
+from app.services import report_service
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import PlainTextResponse, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.services import report_service, run_service
+from app.services import run_service
 
 router = APIRouter(prefix="/api/runs", tags=["Отчёты"])
 

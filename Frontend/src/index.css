@@ -1,0 +1,10 @@
+
+button, 
+[role="button"],
+a {
+  cursor: pointer !important;
+}
+
+button:focus {
+  outline: none;
+}

@@ -1,7 +1,8 @@
+from app.services import catalog_service
 from fastapi import APIRouter, HTTPException, Query
 
 from app.schemas.table import TableInfo
-from app.services import catalog_service, excel_loader
+from app.services import excel_loader
 from app.validations.registry import TABLES
 
 router = APIRouter(prefix="/api/tables", tags=["Таблицы"])

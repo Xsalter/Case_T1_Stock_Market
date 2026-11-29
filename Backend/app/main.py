@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 
+from app.api import health, reports, runs, scenarios
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import models  # noqa: F401 — регистрирует модели в Base
-from app.api import health, reports, runs, scenarios, tables
+from app.api import tables
 from app.config import settings
 from app.database import Base, engine
 

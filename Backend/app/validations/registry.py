@@ -2,21 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.validations import ads_tis_deriv_secur_positions_deriv_sp, ads_tis_securities_portfolio_securities_prf, calypso_marketdataexportreport_vtb_allcurvesquotes, calypso_vtb_securities_positions, cbonds_emission_ratings, cbonds_emissions, cbonds_emitent_ratings, cbonds_stocks, cbonds_stocks_trading_grounds, cbonds_tradings, prod_repl_clps_mrm_qrm_pao_check_livetrades, prod_repl_clps_pao_mortgage_amortization, ukvoodm_fxir_trades_cf, ukvoodm_fxir_trades_std
 from app.validations import (
-    ads_tis_deriv_secur_positions_deriv_sp,
-    ads_tis_securities_portfolio_securities_prf,
-    calypso_marketdataexportreport_vtb_allcurvesquotes,
-    calypso_vtb_securities_positions,
-    cbonds_emission_ratings,
-    cbonds_emissions,
-    cbonds_emitent_ratings,
-    cbonds_stocks,
-    cbonds_stocks_trading_grounds,
-    cbonds_tradings,
-    prod_repl_clps_mrm_qrm_pao_check_livetrades,
-    prod_repl_clps_pao_mortgage_amortization,
-    ukvoodm_fxir_trades_cf,
-    ukvoodm_fxir_trades_std,
     v_0409634_v1,
 )
 from app.validations.base import TableDefinition
